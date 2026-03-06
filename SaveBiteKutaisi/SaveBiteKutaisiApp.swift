@@ -9,9 +9,14 @@ import SwiftUI
 
 @main
 struct SaveBiteKutaisiApp: App {
+    @StateObject private var model = AppModel()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environmentObject(model)
+                .environment(\.locale, model.locale)
+                .preferredColorScheme(nil)
         }
     }
 }
